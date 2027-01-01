@@ -280,6 +280,34 @@ textarea {
   color: var(--green-dark);
 }
 
+.hero-switcher-bar {
+  padding: 12px max(24px, calc((100% - 1120px) / 2)) 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.alt-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.95fr);
+  gap: 32px;
+  align-items: center;
+}
+
+.alt-hero-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (max-width: 860px) {
+  .alt-hero-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .sos-box {
   border: 2px solid var(--sos-red);
   background: var(--sos-bg);

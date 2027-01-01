@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
-import { MessageCircle, ReceiptText } from 'lucide-react';
+import { LayoutGrid, MessageCircle, ReceiptText, Rows3 } from 'lucide-react';
+import { AlternateHero } from './components/AlternateHero';
 import { BookingSection } from './components/BookingSection';
 import { DoctorsSection } from './components/DoctorsSection';
 import { Header } from './components/Header';
@@ -14,6 +15,7 @@ import {
 } from './data/clinicData';
 
 export function App() {
+  const [heroVariant, setHeroVariant] = useState<'wayfinding' | 'editorial'>('wayfinding');
   const [selectedDept, setSelectedDept] = useState<string>('General Medicine');
   const [preferredDoctor, setPreferredDoctor] = useState<string>('');
   const [lang, setLang] = useState<LangIndex>(0);
@@ -60,10 +62,47 @@ export function App() {
       <Header slipCount={slipCount} />
 
       <main>
-        <WayfindingBoard
-          selectedDept={selectedDept}
-          onBookDepartment={handleBookDepartment}
-        />
+        <div className="hero-switcher-bar no-print">
+          <span style={{ fontSize: 13, fontWeight: 700, color: 'var(--green-muted)' }}>
+            Hero layout:
+          </span>
+          <div style={{ display: 'flex', gap: 8 }} role="group" aria-label="Switch hero layout">
+            <button
+              type="button"
+              aria-pressed={heroVariant === 'wayfinding'}
+              className={`pill-btn pill-btn--sm ${
+                heroVariant === 'wayfinding' ? 'pill-btn--primary' : ''
+              }`}
+              onClick={() => setHeroVariant('wayfinding')}
+            >
+              <Rows3 size={14} aria-hidden="true" />
+              Wayfinding Board
+            </button>
+            <button
+              type="button"
+              aria-pressed={heroVariant === 'editorial'}
+              className={`pill-btn pill-btn--sm ${
+                heroVariant === 'editorial' ? 'pill-btn--primary' : ''
+              }`}
+              onClick={() => setHeroVariant('editorial')}
+            >
+              <LayoutGrid size={14} aria-hidden="true" />
+              Editorial Split
+            </button>
+          </div>
+        </div>
+
+        {heroVariant === 'wayfinding' ? (
+          <WayfindingBoard
+            selectedDept={selectedDept}
+            onBookDepartment={handleBookDepartment}
+          />
+        ) : (
+          <AlternateHero
+            selectedDept={selectedDept}
+            onBookDepartment={handleBookDepartment}
+          />
+        )}
 
         <section id="about" className="clinic-section clinic-section--sage">
           <div className="section-eyebrow">About us</div>
